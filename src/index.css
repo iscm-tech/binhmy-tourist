@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #dc2626;
+  --color-primary-container: #fee2e2;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #991b1b;
+  --color-secondary: #000000;
+  --color-secondary-container: #f3f4f6;
+  --color-on-secondary-container: #000000;
+  --color-tertiary: #4b5563;
+  --color-tertiary-container: #e5e7eb;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #111827;
+  --color-surface: #ffffff;
+  --color-surface-container: #f9fafb;
+  --color-surface-container-low: #ffffff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-high: #f3f4f6;
+  --color-surface-container-highest: #e5e7eb;
+  --color-on-surface: #0a0a0a;
+  --color-on-surface-variant: #4b5563;
+  --color-outline: #e5e7eb;
+  --color-outline-variant: #d1d5db;
+  --color-error: #ef4444;
+  --color-error-container: #fee2e2;
+
+  --font-headline: 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-label: 'Inter', system-ui, sans-serif;
+
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+body {
+  color: var(--color-on-surface);
+  background-color: var(--color-surface);
+  font-family: var(--font-body);
+}
