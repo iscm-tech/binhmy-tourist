@@ -14,9 +14,8 @@ export default function MapComp({
   useEffect(() => {
     const map = new vietmapgl.Map({
       container: "map",
-      style:
-        "https://maps.vietmap.vn/maps/styles/tm/style.json?apikey=b3bb9054fbd24810f0645bc1e37a09e9e23e34547caf9c40", // Thay YOUR_API_KEY bằng API key của bạn
-      center: [106.599296, 11.012365], // Tọa độ mặc định (ví dụ: TP.HCM)
+      style: `https://maps.vietmap.vn/maps/styles/tm/style.json?apikey=${import.meta.env.VITE_VIETMAP_API_KEY}`, // Thay YOUR_API_KEY bằng API key của bạn
+      center: [106.599296, 11.012365], 
       zoom: 12,
     });
     map.addControl(new vietmapgl.NavigationControl(), "bottom-right");
