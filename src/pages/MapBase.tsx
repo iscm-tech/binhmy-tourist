@@ -193,31 +193,14 @@ const tours: {
   },
 ];
 
-const markerHeight = 50,
-  markerRadius = 10,
-  linearOffset = 25;
-const popupOffsets = {
-  top: [0, 0],
-  "top-left": [0, 0],
-  "top-right": [0, 0],
-  bottom: [0, -markerHeight],
-  "bottom-left": [
-    linearOffset,
-    (markerHeight - markerRadius + linearOffset) * -1,
-  ],
-  "bottom-right": [
-    -linearOffset,
-    (markerHeight - markerRadius + linearOffset) * -1,
-  ],
-  left: [markerRadius, (markerHeight - markerRadius) * -1],
-  right: [-markerRadius, (markerHeight - markerRadius) * -1],
-};
-
 export default function MapBase() {
   const mapRef = useRef<vietmapgl.Map>(null);
   const currentCheckinPoints = useRef<vietmapgl.Marker[]>([]);
 
   const [selectedTour, setSelectedTour] = useState(tours[0]);
+  const [showTourList, setShowTourList] = useState(
+    window.innerWidth < 800 ? false : true,
+  );
   const [isMapReady, setIsMapReady] = useState(false);
 
   const renderCheckinPoints = useCallback(
@@ -402,8 +385,6 @@ export default function MapBase() {
       renderTourLine(mapRef.current);
     }
   }, [selectedTour, isMapReady]);
-
-  const [showTourList, setShowTourList] = useState(false);
 
   return (
     <div className="flex bg-surface font-body h-screen w-screen overflow-hidden text-on-surface">
