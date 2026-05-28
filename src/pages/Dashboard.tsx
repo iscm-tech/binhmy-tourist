@@ -8,8 +8,8 @@ export default function Dashboard() {
       <main className="flex-1 flex flex-col lg:flex-row md:ml-64 relative h-full">
         {/* Map Area */}
         <div className="w-full lg:w-[65%] h-1/2 lg:h-full relative bg-surface-container-low overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80" alt="Map" className="absolute inset-0 w-full h-full object-cover opacity-60" />
-          <div className="absolute inset-0 bg-surface/30 mix-blend-overlay" />
+          <img src="/assets/images/dashboard_bg.jpg" alt="Map" className="absolute inset-0 w-full h-full object-cover opacity-60" />
+          {/* <div className="absolute inset-0 bg-surface/30 mix-blend-overlay" /> */}
           
           <div className="absolute top-6 left-6 bg-surface-container-lowest/95 backdrop-blur-xl p-6 rounded-[16px] shadow-sm w-64 border border-outline">
             <h3 className="font-label text-sm font-bold text-on-surface uppercase tracking-wider mb-4">Lớp dữ liệu Đang bật</h3>
