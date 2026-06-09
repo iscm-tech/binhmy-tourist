@@ -1,43 +1,70 @@
-import { ReactElement, useCallback, useEffect, useRef, useState } from "react";
-import * as turf from "@turf/turf";
-
-import Sidebar from "../components/Sidebar";
+import { useCallback, useEffect, useRef, useState } from "react";
+import TopNav from "../components/TopNav";
 import {
   Search,
-  Filter,
   MapPin,
-  Navigation,
   Clock,
+  Camera,
   Building,
   Leaf,
-  Camera,
+  Navigation2,
+  ChevronRight,
+  Users,
+  Star,
+  Thermometer,
+  Wind,
+  Info,
   Bike,
-  MapPinned,
-  X,
+  LucideProps,
 } from "lucide-react";
-import MapComp from "../components/MapComp/Map";
+
+import * as turf from "@turf/turf";
 import vietmapgl from "@vietmap/vietmap-gl-js/dist/vietmap-gl";
 import createMarkerElement from "../utils/createMarkerElement";
+import MapComp from "../components/MapComp/Map";
 
 const tours: {
   id: number;
-  name: ReactElement | string;
+  name: string;
+  tagline: string;
   description: string;
-  icon: ReactElement;
+  icon: React.ForwardRefExoticComponent<
+    Omit<LucideProps, "ref"> & React.RefAttributes<SVGSVGElement>
+  >;
+  color: string;
+  colorBg: string;
   duration: string;
+  difficulty: string;
+  groupSize: string;
+  rating: number;
+  reviews: number;
+  highlights: string[];
   points: {
     name: string;
     time: string;
-    lnglat: vietmapgl.LngLatLike;
+    lnglat: [number, number];
     desc: string;
   }[];
 }[] = [
   {
     id: 1,
-    name: <p>Tuyến vườn trái cây - sinh thái</p>,
-    description: "Tham quan vườn - hái trái - trải nghiệm nông nghiệp",
-    icon: <Leaf className="w-5 h-5" />,
+    name: "Tour Miệt Vườn Xuân",
+    tagline: "Hành trình xanh · Thư giãn",
+    description:
+      "Khám phá văn hóa miệt vườn đặc sắc, thưởng thức trái cây tại vườn và tận hưởng không gian thanh bình.",
+    icon: Leaf,
+    color: "#4A7C44",
+    colorBg: "rgba(74,124,68,0.15)",
     duration: "4 Giờ",
+    difficulty: "Dễ · Phù hợp gia đình",
+    groupSize: "2–15 người",
+    rating: 4.8,
+    reviews: 124,
+    highlights: [
+      "Hái trái cây tươi tại vườn",
+      "Chèo xuồng qua kênh rạch",
+      "Ăn trưa tại nhà vườn",
+    ],
     points: [
       {
         name: "Điểm bắt đầu",
@@ -91,10 +118,23 @@ const tours: {
   },
   {
     id: 2,
-    name: "Tuyến đường làng - kênh rạch",
-    description: "Đi bộ, xe đạp - không gian cảnh quan",
-    icon: <Bike className="w-5 h-5" />,
+    name: "Tour Dấu ấn Di sản",
+    tagline: "Lịch sử · Văn hoá · Kiến trúc",
+    description:
+      "Ngược dòng thời gian tìm hiểu về các công trình kiến trúc cổ và lịch sử hình thành vùng đất Bình Mỹ.",
+    icon: Bike,
+    color: "#8B5A2B",
+    colorBg: "rgba(139,90,43,0.15)",
     duration: "3 Giờ",
+    difficulty: "Dễ · Mọi độ tuổi",
+    groupSize: "2–20 người",
+    rating: 4.7,
+    reviews: 89,
+    highlights: [
+      "Tham quan Đình Bình Mỹ",
+      "Trải nghiệm tráng bánh thủ công",
+      "Thuyền chiều hoàng hôn",
+    ],
     points: [
       {
         name: "Bến thuyền - Điểm ngắm sông",
@@ -142,10 +182,83 @@ const tours: {
   },
   {
     id: 3,
-    name: "Tuyến trải nghiệm cộng đồng",
-    description: "Ẩm thực- làng nghề - văn hóa địa phương.",
-    icon: <Camera className="w-5 h-5" />,
+    name: "Tour Nhiếp ảnh Sinh thái",
+    tagline: "Thiên nhiên · Sáng tạo · Chill",
+    description:
+      "Hành trình dành riêng cho người yêu thiên nhiên và nhiếp ảnh với những góc check-in tuyệt đẹp ven sông.",
+    icon: Camera,
+    color: "#6A9EAA",
+    colorBg: "rgba(106,158,170,0.15)",
     duration: "5 Giờ",
+    difficulty: "Trung bình · Cần đi bộ",
+    groupSize: "2–10 người",
+    rating: 4.9,
+    reviews: 67,
+    highlights: ["Bình minh sông nước", "Đầm sen rực rỡ", "Cầu tre lắt lẻo"],
+    points: [
+      {
+        name: "Điểm check-in",
+        time: "06:00",
+        lnglat: [106.593993, 11.011188],
+        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+      },
+      {
+        name: "Điểm check-in",
+        time: "06:00",
+        lnglat: [106.596329, 11.012354],
+        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+      },
+      {
+        name: "Điểm check-in",
+        time: "06:00",
+        lnglat: [106.598513, 11.011168],
+        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+      },
+      {
+        name: "Điểm check-in",
+        time: "06:00",
+        lnglat: [106.601057, 11.012841],
+        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+      },
+      {
+        name: "Điểm check-in",
+        time: "06:00",
+        lnglat: [106.600164, 11.011132],
+        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+      },
+      {
+        name: "Điểm check-in",
+        time: "06:00",
+        lnglat: [106.600498, 11.010105],
+        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+      },
+      {
+        name: "Điểm check-in",
+        time: "06:00",
+        lnglat: [106.599027, 11.007431],
+        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+      },
+    ],
+  },
+  {
+    id: 4,
+    name: "Tour Ẩm thực Sông nước",
+    tagline: "Đặc sản · Chế biến · Trải nghiệm",
+    description:
+      "Theo chân người dân địa phương ra chợ, vào bếp và lên bàn ăn — hành trình khám phá ẩm thực đồng quê từ gốc rễ.",
+    icon: Users,
+    color: "#A0659A",
+    colorBg: "rgba(160,101,154,0.15)",
+    duration: "4 Giờ",
+    difficulty: "Dễ · Mọi lứa tuổi",
+    groupSize: "2–12 người",
+    rating: 4.9,
+    reviews: 43,
+    highlights: [
+      "Đi chợ sáng với đầu bếp",
+      "Nấu ăn cùng gia đình địa phương",
+      "Bữa cơm miệt vườn",
+    ],
     points: [
       {
         name: "Điểm check-in",
@@ -193,14 +306,21 @@ const tours: {
   },
 ];
 
+const WEATHER = {
+  temp: "31°C",
+  condition: "Nắng nhẹ",
+  wind: "12 km/h",
+  humidity: "72%",
+  bestTime: "06:00 – 10:00",
+};
+
 export default function MapBase() {
   const mapRef = useRef<vietmapgl.Map>(null);
   const currentCheckinPoints = useRef<vietmapgl.Marker[]>([]);
 
   const [selectedTour, setSelectedTour] = useState(tours[0]);
-  const [showTourList, setShowTourList] = useState(
-    window.innerWidth < 800 ? false : true,
-  );
+  const [hoveredPin, setHoveredPin] = useState<number | null>(null);
+  const [showInfo, setShowInfo] = useState(false);
   const [isMapReady, setIsMapReady] = useState(false);
 
   const renderCheckinPoints = useCallback(
@@ -213,9 +333,9 @@ export default function MapBase() {
         let marker = new vietmapgl.Marker({
           element: createMarkerElement(
             `
-            <div class="absolute -inset-3 bg-primary/20 rounded-full blur-md group-hover:bg-primary/40 transition-all duration-300"></div>
-                <div class="relative flex items-center justify-center w-8 h-8 bg-surface rounded-full border-[3px] border-primary shadow-lg transition-transform group-hover:scale-110">
-                <span class="font-headline font-bold text-primary text-sm">
+              <div style="background-color: ${selectedTour.color}; opacity: 0.18; animation: pulse-ring 2s cubic-bezier(0.215,0.61,0.355,1) infinite" class="absolute -inset-3 rounded-full scale-[1.4] transition-all duration-300"></div>
+              <div style="border-color: ${selectedTour.color}" class="relative w-8 h-8 flex items-center justify-center rounded-full border-[2.5px] shadow-lg bg-surface transition-transform group-hover:scale-[1.2]">
+                <span style="color: ${selectedTour.color}" class="font-headline font-bold text-sm">
                     ${idx + 1}
                 </span>
 
@@ -227,16 +347,16 @@ export default function MapBase() {
                       </p>
                     <div class="flex items-center gap-1 mt-1 mb-2">
                       <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock-icon lucide-clock"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                      <p class="font-body text-xs text-primary font-bold">
+                      <p style="color: ${selectedTour.color}" class="font-body text-xs font-bold">
                         ${point.time}
                       </p>
                     </div>
-                    <p class="font-body text-xs text-on-surface-variant font-medium leading-relaxed">
+                    <p style="color: ${selectedTour.color}" class="font-body text-xs font-medium leading-relaxed">
                       ${point.desc}
                     </p>
                   </div>
                 </div>
-            </div>
+              </div>
             `,
             {
               rootCls: "group cursor-pointer",
@@ -295,7 +415,7 @@ export default function MapBase() {
           "line-join": "round",
         },
         paint: {
-          "line-color": "#dc2626",
+          "line-color": selectedTour.color,
           "line-width": 3,
           "line-opacity": 0.8,
           "line-dasharray": [6, 6],
@@ -387,140 +507,503 @@ export default function MapBase() {
   }, [selectedTour, isMapReady]);
 
   return (
-    <div className="flex bg-surface font-body h-screen w-screen overflow-hidden text-on-surface">
-      <Sidebar />
-      <main className="md:ml-64 flex-1 relative w-full h-full text-on-surface">
-        {/* Map Background Wrapper */}
-        <div className="absolute inset-0 z-0">
-          <MapComp
-            ref={mapRef}
-            onReady={() => {
-              setIsMapReady(true);
-            }}
+    <div className="font-body h-screen w-screen overflow-hidden text-on-surface relative">
+      <TopNav transparent />
+
+      {/* Map Background */}
+      <div className="absolute inset-0 z-0">
+        <MapComp
+          ref={mapRef}
+          onReady={() => {
+            setIsMapReady(true);
+          }}
+        />
+      </div>
+
+      {/* Search */}
+      <div
+        className="absolute z-30 pointer-events-auto"
+        style={{ top: 88, right: 24 }}
+      >
+        <div
+          className="flex items-center gap-3 px-4 py-2.5 rounded-2xl"
+          style={{
+            background: "rgba(255,255,255,0.92)",
+            backdropFilter: "blur(20px)",
+            border: "1px solid rgba(255,255,255,0.6)",
+            boxShadow: "0 4px 20px rgba(26,58,24,0.12)",
+            minWidth: 280,
+          }}
+        >
+          <Search
+            className="w-4 h-4 shrink-0"
+            style={{ color: "var(--color-on-surface-variant)" }}
+          />
+          <input
+            type="text"
+            placeholder="Tìm địa điểm, lịch trình..."
+            className="bg-transparent outline-none text-sm flex-1"
+            style={{ color: "var(--color-on-surface)" }}
           />
         </div>
+      </div>
 
-        {/* Top Header Search */}
-        <header className="absolute top-0 left-0 w-full z-30 p-6 flex justify-end pointer-events-none">
-          <div className="pointer-events-auto flex items-center gap-4 bg-surface-container-lowest/90 backdrop-blur-xl rounded-full p-2 w-full max-w-md shadow-sm border border-outline">
-            <Search className="w-5 h-5 text-on-surface-variant pl-2 shrink-0" />
-            <input
-              type="text"
-              placeholder="Tìm kiếm địa điểm, dữ liệu..."
-              className="bg-transparent border-none focus:ring-0 text-sm font-body text-on-surface flex-1 outline-none placeholder:text-on-surface-variant/60"
-            />
-            <button className="flex items-center gap-2 bg-surface-container-lowest text-on-surface-variant px-4 py-2 rounded-full text-sm font-medium hover:bg-surface-container transition-colors shrink-0 whitespace-nowrap border border-outline">
-              <Filter className="w-4 h-4" /> Lọc Tour
-            </button>
-          </div>
-        </header>
-
-        {/* Tour Selection Panel */}
-
+      {/* Weather + Info strip */}
+      <div
+        className="absolute z-30 pointer-events-auto flex gap-2"
+        style={{ top: 148, right: 24 }}
+      >
         <div
-          className="fixed top-36  left-2 lg:left-66 rounded-full border border-[#E4E4E9] bg-white p-3 cursor-pointer"
-          onClick={() => setShowTourList((prev) => !prev)}
+          className="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-xs font-medium"
+          style={{
+            background: "rgba(255,255,255,0.88)",
+            backdropFilter: "blur(16px)",
+            border: "1px solid rgba(255,255,255,0.6)",
+            boxShadow: "0 4px 16px rgba(26,58,24,0.1)",
+          }}
         >
-          {!showTourList ? (
-            <MapPinned className="w-5 h-5" />
-          ) : (
-            <X className="w-5 h-5" />
-          )}
+          <div className="flex items-center gap-1.5">
+            <Thermometer className="w-3.5 h-3.5" style={{ color: "#8B5A2B" }} />
+            <span style={{ color: "var(--color-on-surface)" }}>
+              {WEATHER.temp}
+            </span>
+          </div>
+          <div
+            className="w-px h-4"
+            style={{ background: "var(--color-outline)" }}
+          />
+          <div className="flex items-center gap-1.5">
+            <Wind className="w-3.5 h-3.5" style={{ color: "#6A9EAA" }} />
+            <span style={{ color: "var(--color-on-surface)" }}>
+              {WEATHER.wind}
+            </span>
+          </div>
+          <div
+            className="w-px h-4"
+            style={{ background: "var(--color-outline)" }}
+          />
+          <span style={{ color: "var(--color-on-surface-variant)" }}>
+            ⏰ Tốt nhất: {WEATHER.bestTime}
+          </span>
         </div>
-
-        <aside
-          className={`${showTourList ? "translate-x-0" : "-translate-x-[150%]"} transition-transform absolute left-15 top-[100px] z-20 pointer-events-auto w-[340px] flex flex-col gap-4 max-h-[calc(100vh-300px)] overflow-y-auto pr-2 pb-4 scrollbar-hide`}
+        <button
+          onClick={() => setShowInfo(!showInfo)}
+          className="w-10 h-10 rounded-xl flex items-center justify-center transition-all"
+          style={{
+            background: showInfo
+              ? "var(--color-primary)"
+              : "rgba(255,255,255,0.88)",
+            backdropFilter: "blur(16px)",
+            border: "1px solid rgba(255,255,255,0.6)",
+            color: showInfo ? "white" : "var(--color-on-surface-variant)",
+          }}
         >
-          {tours.map((tour) => (
+          <Info className="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* Quick facts panel */}
+      {showInfo && (
+        <div
+          className="absolute z-30 animate-scale-in"
+          style={{ top: 200, right: 24, width: 260 }}
+        >
+          <div
+            className="rounded-2xl p-5"
+            style={{
+              background: "rgba(255,255,255,0.95)",
+              backdropFilter: "blur(20px)",
+              border: "1px solid rgba(255,255,255,0.7)",
+              boxShadow: "0 8px 28px rgba(26,58,24,0.14)",
+            }}
+          >
+            <h3
+              className="font-semibold text-sm mb-4"
+              style={{ color: "var(--color-on-surface)" }}
+            >
+              Thông tin Bình Mỹ
+            </h3>
+            <ul className="space-y-2.5">
+              {[
+                { label: "Diện tích", val: "85 ha canh tác" },
+                { label: "Dân số", val: "~15.000 người" },
+                { label: "Nông sản", val: "Sầu riêng, măng cụt, chôm chôm" },
+                { label: "Đặc sản", val: "Bánh tráng, cá lăng, lươn đồng" },
+                { label: "Sự kiện lớn", val: "Kỳ Yên, Đua thuyền Tết" },
+              ].map(({ label, val }) => (
+                <li key={label} className="flex justify-between gap-2">
+                  <span
+                    className="text-xs font-medium"
+                    style={{ color: "var(--color-on-surface-variant)" }}
+                  >
+                    {label}
+                  </span>
+                  <span
+                    className="text-xs font-semibold text-right"
+                    style={{ color: "var(--color-on-surface)" }}
+                  >
+                    {val}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
+
+      {/* Tour Panel */}
+      <aside
+        className="absolute z-20 pointer-events-auto flex flex-col gap-3 max-h-[calc(100vh-200px)] overflow-y-auto scrollbar-none"
+        style={{ top: 88, left: 24, width: 320 }}
+      >
+        {tours.map((tour, i) => {
+          const Icon = tour.icon;
+          const active = selectedTour.id === tour.id;
+          return (
             <div
               key={tour.id}
-              onClick={() => {
-                const isMobile = window.innerWidth < 800;
-
-                setSelectedTour(tour);
-                isMobile && setShowTourList(false);
+              onClick={() => setSelectedTour(tour)}
+              className="animate-fade-up cursor-pointer rounded-2xl p-4 transition-all duration-300"
+              style={{
+                animationDelay: `${i * 80}ms`,
+                background: active
+                  ? "rgba(255,255,255,0.97)"
+                  : "rgba(255,255,255,0.78)",
+                backdropFilter: "blur(20px)",
+                WebkitBackdropFilter: "blur(20px)",
+                border: active
+                  ? `1.5px solid ${tour.color}`
+                  : "1px solid rgba(255,255,255,0.55)",
+                boxShadow: active
+                  ? `0 8px 28px ${tour.color}28`
+                  : "0 2px 12px rgba(26,58,24,0.08)",
+                transform: active ? "scale(1.01)" : "scale(1)",
               }}
-              className={`bg-surface-container-lowest/95 backdrop-blur-2xl rounded-[16px] p-5 shadow-sm border cursor-pointer transition-all duration-200 hover:-translate-y-1 ${selectedTour.id === tour.id ? "border-primary ring-2 ring-primary/20 shadow-primary/10 shadow-lg" : "border-outline hover:border-outline-variant hover:shadow-md"}`}
             >
-              <div className="flex items-center gap-3 mb-3">
+              <div className="flex items-start gap-3 mb-2">
                 <div
-                  className={`p-2.5 rounded-lg transition-colors ${selectedTour.id === tour.id ? "bg-primary text-on-primary shadow-sm" : "bg-surface-container-highest text-on-surface-variant"}`}
+                  className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+                  style={{ background: tour.colorBg }}
                 >
-                  {tour.icon}
+                  <Icon style={{ width: 18, height: 18, color: tour.color }} />
                 </div>
-                <h3
-                  className={`font-headline text-lg font-bold transition-colors ${selectedTour.id === tour.id ? "text-primary" : "text-on-surface"}`}
-                >
-                  {tour.name}
-                </h3>
+                <div className="flex-1 min-w-0">
+                  <h3
+                    className="font-semibold text-sm leading-tight"
+                    style={{
+                      color: active ? tour.color : "var(--color-on-surface)",
+                    }}
+                  >
+                    {tour.name}
+                  </h3>
+                  <p
+                    className="text-[10px] mt-0.5"
+                    style={{ color: "var(--color-on-surface-variant)" }}
+                  >
+                    {tour.tagline}
+                  </p>
+                </div>
+                <ChevronRight
+                  className="w-4 h-4 shrink-0 mt-0.5"
+                  style={{ color: tour.color, opacity: active ? 1 : 0.4 }}
+                />
               </div>
-              <p className="font-body text-sm text-on-surface-variant line-clamp-2 mb-4 leading-relaxed">
+              <p
+                className="text-xs leading-relaxed mb-3 line-clamp-2"
+                style={{ color: "var(--color-on-surface-variant)" }}
+              >
                 {tour.description}
               </p>
-              <div className="flex items-center gap-4 text-xs font-label font-medium text-on-surface-variant border-t border-outline pt-3">
-                <span className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5" /> {tour.duration}
+              <div className="flex items-center gap-3 text-xs mb-3">
+                <span
+                  className="flex items-center gap-1 font-medium"
+                  style={{ color: "var(--color-on-surface-variant)" }}
+                >
+                  <Clock className="w-3 h-3" /> {tour.duration}
                 </span>
-                <span className="flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5" /> {tour.points.length} Điểm
-                  đến
+                <span
+                  className="flex items-center gap-1 font-medium"
+                  style={{ color: "var(--color-on-surface-variant)" }}
+                >
+                  <MapPin className="w-3 h-3" /> {tour.points.length} điểm
+                </span>
+                <span
+                  className="flex items-center gap-1 font-medium"
+                  style={{ color: "var(--color-on-surface-variant)" }}
+                >
+                  <Users className="w-3 h-3" /> {tour.groupSize}
                 </span>
               </div>
-            </div>
-          ))}
-        </aside>
-
-        {/* Bottom Panel (Lịch trình tour) */}
-        <div className="absolute bottom-2 lg:bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-4xl z-30 pointer-events-auto overflow-hidden">
-          <div className="bg-surface-container-lowest/95 backdrop-blur-2xl rounded-[20px] p-3 lg:p-6 shadow-lg border border-outline flex flex-col gap-5 transition-all duration-300">
-            <div className="flex items-center gap-3 mb-2 px-2">
-              <div className="bg-primary-container p-2 rounded-full">
-                <Navigation className="w-5 h-5 text-primary" />
-              </div>
-              <h4 className="font-headline text-base lg:text-xl font-bold text-on-surface">
-                Hành trình:{" "}
-                <span className="text-primary">{selectedTour.name}</span>
-              </h4>
-            </div>
-
-            <div className="relative px-2 overflow-x-auto">
-              {/* Background connection line */}
-              <div
-                className="absolute top-3 lg:top-5 left-8 right-8 h-1 bg-surface-container-highest rounded-full"
-                style={{ width: `${selectedTour.points.length * 150}px` }}
-              >
-                <div className="h-full w-full bg-primary/20"></div>
-              </div>
-
-              <div className="flex items-start justify-between">
-                {selectedTour.points.map((point, idx) => (
-                  <div
-                    key={idx}
-                    className="w-[150px] shrink-0 relative group cursor-pointer"
+              {/* Rating */}
+              <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1">
+                  <Star
+                    className="w-3 h-3 fill-current"
+                    style={{ color: "#f59e0b" }}
+                  />
+                  <span
+                    className="text-xs font-bold"
+                    style={{ color: "var(--color-on-surface)" }}
                   >
-                    <div className="flex flex-col">
-                      <div className="w-7 h-7 lg:w-10 lg:h-10 rounded-full bg-surface-container-lowest group-hover:bg-primary text-on-surface group-hover:text-on-primary font-bold flex items-center justify-center border-2 border-outline group-hover:border-primary z-10 shadow-sm transition-colors duration-300 relative mx-auto">
-                        {idx + 1}
-                      </div>
-                      <div className="mt-4 text-center px-2">
-                        <p className="font-label text-sm text-primary font-bold mb-1">
-                          {point.time}
-                        </p>
-                        <p className="font-headline text-sm font-bold text-on-surface mb-2 lg:line-clamp-1 group-hover:text-primary transition-colors">
-                          {point.name}
-                        </p>
-                        <p className="hidden! lg:block! font-body text-xs text-on-surface-variant line-clamp-2 md:line-clamp-none">
-                          {point.desc}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
+                    {tour.rating}
+                  </span>
+                </div>
+                <span
+                  className="text-[10px]"
+                  style={{ color: "var(--color-on-surface-variant)" }}
+                >
+                  ({tour.reviews} đánh giá)
+                </span>
               </div>
+              {/* Highlights - only when active */}
+              {active && (
+                <div
+                  className="mt-3 pt-3 animate-fade-up"
+                  style={{ borderTop: `1px solid ${tour.color}20` }}
+                >
+                  <p
+                    className="text-[10px] font-semibold uppercase tracking-wider mb-2"
+                    style={{ color: tour.color }}
+                  >
+                    Điểm nổi bật
+                  </p>
+                  <ul className="space-y-1">
+                    {tour.highlights.map((h, j) => (
+                      <li
+                        key={j}
+                        className="flex items-center gap-2 text-xs"
+                        style={{ color: "var(--color-on-surface-variant)" }}
+                      >
+                        <div
+                          className="w-1 h-1 rounded-full shrink-0"
+                          style={{ background: tour.color }}
+                        />
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </aside>
+
+      {/* Map Pins */}
+      {/* {selectedTour.points.map((point, idx) => (
+        <div
+          key={idx}
+          className="absolute z-20 cursor-pointer"
+          onMouseEnter={() => setHoveredPin(idx)}
+          onMouseLeave={() => setHoveredPin(null)}
+        >
+          <div
+            className="absolute inset-0 rounded-full"
+            style={{
+              background: selectedTour.color,
+              opacity: 0.18,
+              transform: "scale(2.4)",
+              animation:
+                "pulse-ring 2s cubic-bezier(0.215,0.61,0.355,1) infinite",
+            }}
+          />
+          <div
+            className="relative w-10 h-10 rounded-full flex items-center justify-center shadow-lg transition-all duration-200"
+            style={{
+              background: hoveredPin === idx ? selectedTour.color : "white",
+              border: `2.5px solid ${selectedTour.color}`,
+              transform: hoveredPin === idx ? "scale(1.2)" : "scale(1)",
+              boxShadow: `0 4px 16px ${selectedTour.color}50`,
+            }}
+          >
+            <span
+              className="font-bold text-sm"
+              style={{
+                color: hoveredPin === idx ? "white" : selectedTour.color,
+              }}
+            >
+              {idx + 1}
+            </span>
+          </div>
+          {hoveredPin === idx && (
+            <div
+              className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 min-w-56 animate-scale-in"
+              style={{
+                background: "rgba(255,255,255,0.97)",
+                backdropFilter: "blur(16px)",
+                borderRadius: 14,
+                border: `1px solid ${selectedTour.color}40`,
+                boxShadow: "0 8px 28px rgba(0,0,0,0.16)",
+                padding: "12px 14px",
+              }}
+            >
+              <div
+                className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 rotate-45"
+                style={{
+                  background: "white",
+                  borderRight: `1px solid ${selectedTour.color}40`,
+                  borderBottom: `1px solid ${selectedTour.color}40`,
+                }}
+              />
+              <div className="relative z-10">
+                <p
+                  className="font-semibold text-sm mb-0.5"
+                  style={{ color: "var(--color-on-surface)" }}
+                >
+                  {point.name}
+                </p>
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="flex items-center gap-1">
+                    <Clock
+                      className="w-3 h-3"
+                      style={{ color: selectedTour.color }}
+                    />
+                    <span
+                      className="text-xs font-bold"
+                      style={{ color: selectedTour.color }}
+                    >
+                      {point.time}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <Clock
+                      className="w-3 h-3"
+                      style={{ color: "var(--color-on-surface-variant)" }}
+                    />
+                    <span
+                      className="text-xs"
+                      style={{ color: "var(--color-on-surface-variant)" }}
+                    >
+                      {(point as any).duration}
+                    </span>
+                  </div>
+                </div>
+                <p
+                  className="text-xs leading-relaxed"
+                  style={{ color: "var(--color-on-surface-variant)" }}
+                >
+                  {point.desc}
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      ))} */}
+
+      {/* Bottom Timeline */}
+      <div
+        className="absolute bottom-5 left-1/2 -translate-x-1/2 z-30 animate-fade-up"
+        style={{ width: "88%", maxWidth: 820 }}
+      >
+        <div
+          className="rounded-2xl p-5"
+          style={{
+            background: "rgba(255,255,255,0.94)",
+            backdropFilter: "blur(24px)",
+            border: "1px solid rgba(255,255,255,0.7)",
+            boxShadow: "0 12px 40px rgba(26,58,24,0.18)",
+          }}
+        >
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-2.5">
+              <div
+                className="w-8 h-8 rounded-xl flex items-center justify-center"
+                style={{ background: selectedTour.colorBg }}
+              >
+                <Navigation2
+                  className="w-4 h-4"
+                  style={{ color: selectedTour.color }}
+                />
+              </div>
+              <div>
+                <p
+                  className="text-[10px] font-semibold uppercase tracking-widest"
+                  style={{ color: "var(--color-on-surface-variant)" }}
+                >
+                  Hành trình đang chọn
+                </p>
+                <h4
+                  className="font-bold text-base leading-tight"
+                  style={{ color: selectedTour.color }}
+                >
+                  {selectedTour.name}
+                </h4>
+              </div>
+            </div>
+            <div
+              className="flex items-center gap-2 text-xs"
+              style={{ color: "var(--color-on-surface-variant)" }}
+            >
+              <Star
+                className="w-3.5 h-3.5 fill-current"
+                style={{ color: "#f59e0b" }}
+              />
+              <span
+                className="font-bold"
+                style={{ color: "var(--color-on-surface)" }}
+              >
+                {selectedTour.rating}
+              </span>
+              <span>({selectedTour.reviews})</span>
+              <span>·</span>
+              <span>{selectedTour.difficulty}</span>
             </div>
           </div>
+          <div className="relative flex items-start justify-between">
+            <div
+              className="absolute top-5 left-8 right-8 h-px rounded-full"
+              style={{
+                background: `linear-gradient(90deg, ${selectedTour.color}, ${selectedTour.color}20)`,
+              }}
+            />
+            {selectedTour.points.map((point, idx) => (
+              <div
+                key={idx}
+                className="flex-1 flex flex-col items-center gap-2.5 cursor-pointer"
+                onMouseEnter={() => setHoveredPin(idx)}
+                onMouseLeave={() => setHoveredPin(null)}
+              >
+                <div
+                  className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm z-10 transition-all duration-200 border-2"
+                  style={{
+                    background:
+                      hoveredPin === idx ? selectedTour.color : "white",
+                    borderColor: selectedTour.color,
+                    color: hoveredPin === idx ? "white" : selectedTour.color,
+                    boxShadow:
+                      hoveredPin === idx
+                        ? `0 4px 14px ${selectedTour.color}50`
+                        : "none",
+                    transform: hoveredPin === idx ? "scale(1.15)" : "scale(1)",
+                  }}
+                >
+                  {idx + 1}
+                </div>
+                <div className="text-center px-1">
+                  <p
+                    className="text-xs font-bold mb-0.5"
+                    style={{ color: selectedTour.color }}
+                  >
+                    {point.time}
+                  </p>
+                  <p
+                    className="text-xs font-semibold line-clamp-1"
+                    style={{ color: "var(--color-on-surface)" }}
+                  >
+                    {point.name}
+                  </p>
+                  <p
+                    className="text-[10px] mt-0.5"
+                    style={{ color: "var(--color-on-surface-variant)" }}
+                  >
+                    {(point as any).duration}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

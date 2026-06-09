@@ -1,214 +1,397 @@
-import Sidebar from "../components/Sidebar";
+import TopNav from "../components/TopNav";
 import {
   ChevronRight,
   Train,
   Droplets,
-  Volume2,
   AlertTriangle,
+  TrendingUp,
+  TreePine,
+  Users,
 } from "lucide-react";
+
+const stats = [
+  {
+    label: "Diện tích khai thác",
+    value: "42",
+    unit: "ha",
+    trend: null,
+    color: "var(--color-on-surface-variant)",
+  },
+  {
+    label: "Quy hoạch mở rộng",
+    value: "85",
+    unit: "ha",
+    trend: "+102%",
+    color: "var(--color-primary)",
+  },
+  {
+    label: "Cây xanh bảo tồn",
+    value: "1.240",
+    unit: "cây",
+    trend: "+18%",
+    color: "#6A9EAA",
+  },
+  {
+    label: "Lượt khách / tháng",
+    value: "3.800",
+    unit: "",
+    trend: "+24%",
+    color: "#8B5A2B",
+  },
+];
 
 export default function Dashboard() {
   return (
-    <div className="flex bg-surface font-body h-screen overflow-hidden text-on-surface">
-      <Sidebar />
-      <main className="flex-1 flex flex-col lg:flex-row md:ml-64 relative h-full">
-        {/* Map Area */}
-        <div className="w-full lg:w-[65%] h-1/2 lg:h-full relative bg-surface-container-low overflow-hidden">
+    <div
+      className="flex flex-col font-body mesh-bg"
+      style={{ height: "100vh", color: "var(--color-on-surface)" }}
+    >
+      <TopNav />
+
+      <div
+        className="flex flex-1 overflow-hidden"
+        style={{ marginTop: 72, height: "calc(100vh - 72px)" }}
+      >
+        {/* Map */}
+        <div className="flex-1 relative overflow-hidden">
           <img
             src="/assets/images/dashboard_bg.jpg"
             alt="Map"
-            className="absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 w-full h-full object-contain"
           />
-          {/* <div className="absolute inset-0 bg-surface/30 mix-blend-overlay" /> */}
+          {/* <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80"
+               alt="Map" className="absolute inset-0 w-full h-full object-cover"
+               style={{ filter: 'saturate(0.68) brightness(0.76)' }} /> */}
+          {/* <div className="absolute inset-0"
+               style={{ background: 'linear-gradient(135deg, rgba(14,34,12,0.52) 0%, rgba(106,158,170,0.18) 100%)' }} /> */}
 
-          <div className="absolute top-6 left-6 bg-surface-container-lowest/95 backdrop-blur-xl p-6 rounded-[16px] shadow-sm w-64 border border-outline">
-            <h3 className="font-label text-sm font-bold text-on-surface uppercase tracking-wider mb-4">
-              Lớp dữ liệu Đang bật
+          {/* Layer Panel */}
+          <div
+            className="absolute top-5 left-5 rounded-2xl p-5 animate-fade-up"
+            style={{
+              background: "rgba(255,255,255,0.93)",
+              backdropFilter: "blur(20px)",
+              WebkitBackdropFilter: "blur(20px)",
+              border: "1px solid rgba(255,255,255,0.7)",
+              boxShadow: "0 8px 28px rgba(26,58,24,0.14)",
+              width: 220,
+            }}
+          >
+            <h3
+              className="text-[10px] font-bold uppercase tracking-widest mb-3"
+              style={{ color: "var(--color-on-surface-variant)" }}
+            >
+              Lớp dữ liệu
             </h3>
-
-            <label className="flex items-center gap-3 cursor-pointer group mb-3">
-              <input type="checkbox" defaultChecked className="hidden" />
-              <div className="w-4 h-4 rounded border border-primary bg-primary flex flex-shrink-0 justify-center items-center">
-                <svg
-                  className="w-3 h-3 text-on-primary pointer-events-none"
-                  viewBox="0 0 14 14"
-                  fill="none"
+            {[
+              {
+                label: "Khu dân cư mật độ cao",
+                color: "var(--color-primary)",
+                checked: true,
+              },
+              {
+                label: "Tuyến đi bộ ven sông",
+                color: "#6A9EAA",
+                checked: true,
+              },
+              {
+                label: "Cảnh báo Sinh thái",
+                color: "var(--color-error)",
+                checked: false,
+              },
+            ].map(({ label, color, checked }) => (
+              <label
+                key={label}
+                className="flex items-center gap-2.5 cursor-pointer py-1.5"
+              >
+                <div
+                  className="w-4 h-4 rounded-md flex items-center justify-center shrink-0"
+                  style={{
+                    background: checked ? color : "transparent",
+                    border: `1.5px solid ${checked ? color : "var(--color-outline)"}`,
+                  }}
                 >
-                  <path
-                    d="M2.5 7L5.5 10L11.5 4"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    stroke="currentColor"
-                  ></path>
-                </svg>
-              </div>
-              <span className="font-body text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">
-                Khu dân cư mật độ cao
-              </span>
-              <div className="w-3 h-3 rounded-full bg-primary ml-auto" />
-            </label>
-
-            <label className="flex items-center gap-3 cursor-pointer group mb-3">
-              <input type="checkbox" defaultChecked className="hidden" />
-              <div className="w-4 h-4 rounded border border-primary bg-primary flex flex-shrink-0 justify-center items-center">
-                <svg
-                  className="w-3 h-3 text-on-primary pointer-events-none"
-                  viewBox="0 0 14 14"
-                  fill="none"
+                  {checked && (
+                    <svg viewBox="0 0 14 14" fill="none" className="w-3 h-3">
+                      <path
+                        d="M2.5 7L5.5 10L11.5 4"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        stroke="white"
+                      />
+                    </svg>
+                  )}
+                </div>
+                <span
+                  className="text-xs font-medium"
+                  style={{ color: "var(--color-on-surface-variant)" }}
                 >
-                  <path
-                    d="M2.5 7L5.5 10L11.5 4"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    stroke="currentColor"
-                  ></path>
-                </svg>
+                  {label}
+                </span>
+                <div
+                  className="w-2 h-2 rounded-full ml-auto"
+                  style={{ background: color }}
+                />
+              </label>
+            ))}
+            <div
+              className="mt-3 pt-3"
+              style={{ borderTop: "1px solid var(--color-outline)" }}
+            >
+              <p
+                className="text-[10px] font-bold uppercase tracking-widest mb-2"
+                style={{ color: "var(--color-on-surface-variant)" }}
+              >
+                Phân vùng
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  ["Di sản", false],
+                  ["Sáng tạo", true],
+                  ["Nông nghiệp", false],
+                ].map(([tag, active]) => (
+                  <button
+                    key={tag as string}
+                    className="px-2.5 py-1 rounded-lg text-[11px] font-semibold"
+                    style={{
+                      background: active
+                        ? "var(--color-primary-container)"
+                        : "var(--color-surface-container)",
+                      color: active
+                        ? "var(--color-primary)"
+                        : "var(--color-on-surface-variant)",
+                      border: active
+                        ? "1px solid var(--color-primary)"
+                        : "1px solid var(--color-outline)",
+                    }}
+                  >
+                    {tag as string}
+                  </button>
+                ))}
               </div>
-              <span className="font-body text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">
-                Tuyến đi bộ ven sông
-              </span>
-              <div className="w-3 h-3 rounded-full bg-tertiary ml-auto" />
-            </label>
-
-            <label className="flex items-center gap-3 cursor-pointer group mb-4">
-              <input type="checkbox" className="hidden" />
-              <div className="w-4 h-4 rounded border border-outline bg-surface flex flex-shrink-0 justify-center items-center"></div>
-              <span className="font-body text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">
-                Cảnh báo Sinh thái
-              </span>
-              <div className="w-3 h-3 rounded-full bg-error ml-auto" />
-            </label>
-
-            <div className="h-px w-full bg-surface-container-highest my-4" />
-
-            <h3 className="font-label text-sm font-bold text-on-surface uppercase tracking-wider mb-3">
-              Phân vùng Quy hoạch
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              <button className="bg-surface-container-lowest border border-outline text-on-surface-variant font-label text-xs py-1.5 px-3 rounded-lg hover:bg-surface-container-high transition-colors">
-                Di sản
-              </button>
-              <button className="bg-secondary-container text-on-secondary-container font-label text-xs py-1.5 px-3 rounded-lg">
-                Sáng tạo
-              </button>
-              <button className="bg-surface-container-lowest border border-outline text-on-surface-variant font-label text-xs py-1.5 px-3 rounded-lg hover:bg-surface-container-high transition-colors">
-                Nông nghiệp
-              </button>
             </div>
           </div>
 
-          {/* Map Pins */}
-          <div className="absolute top-[30%] right-[30%] bg-surface-container-lowest text-on-surface px-3 py-1.5 rounded-full shadow-sm flex items-center gap-2 cursor-pointer border border-outline hover:bg-surface-container transition-colors">
-            <Volume2 className="w-4 h-4 text-tertiary" />
-            <span className="font-label text-xs font-medium">
+          {/* Map chips */}
+          <div className="absolute top-[30%] right-[25%] cursor-pointer">
+            <div
+              className="flex items-center gap-2 px-3 py-2 rounded-full text-xs font-semibold"
+              style={{
+                background: "rgba(255,255,255,0.93)",
+                backdropFilter: "blur(12px)",
+                border: "1px solid rgba(255,255,255,0.6)",
+                boxShadow: "0 4px 16px rgba(0,0,0,0.1)",
+                color: "var(--color-on-surface)",
+              }}
+            >
+              <TreePine className="w-3.5 h-3.5" style={{ color: "#6A9EAA" }} />
               Bảo tồn Cảnh quan
-            </span>
+            </div>
           </div>
-          <div className="absolute bottom-[25%] left-[40%] bg-surface-container-lowest text-on-surface px-3 py-1.5 rounded-full shadow-sm flex items-center gap-2 cursor-pointer border border-outline hover:bg-surface-container transition-colors">
-            <AlertTriangle className="w-4 h-4 text-error" />
-            <span className="font-label text-xs font-medium">
+          <div className="absolute bottom-[28%] left-[38%] cursor-pointer">
+            <div
+              className="flex items-center gap-2 px-3 py-2 rounded-full text-xs font-semibold"
+              style={{
+                background: "rgba(255,255,255,0.93)",
+                backdropFilter: "blur(12px)",
+                border: "1px solid rgba(255,255,255,0.6)",
+                boxShadow: "0 4px 16px rgba(0,0,0,0.1)",
+                color: "var(--color-on-surface)",
+              }}
+            >
+              <AlertTriangle
+                className="w-3.5 h-3.5"
+                style={{ color: "var(--color-error)" }}
+              />
               Nút thắt Giao thông
-            </span>
+            </div>
           </div>
         </div>
 
-        {/* Dashboard Sidebar */}
-        <div className="w-full lg:w-[35%] h-1/2 lg:h-full bg-surface-container-lowest overflow-y-auto flex flex-col border-l border-outline z-10 shadow-sm relative">
-          <div className="p-8 pb-4">
-            <h2 className="font-headline text-3xl font-bold text-on-surface leading-tight mb-2">
+        {/* Right Panel */}
+        <div
+          className="w-[380px] shrink-0 overflow-y-auto flex flex-col"
+          style={{
+            borderLeft: "1px solid var(--color-outline)",
+            background: "var(--color-surface-container-lowest)",
+          }}
+        >
+          <div className="p-7 pb-4">
+            <p
+              className="text-[11px] font-semibold uppercase tracking-[0.25em] mb-1"
+              style={{ color: "var(--color-primary)" }}
+            >
               Bảng điều khiển
-              <br />
+            </p>
+            <h2
+              className="font-bold leading-tight mb-1"
+              style={{ fontFamily: "var(--font-display)", fontSize: "1.8rem" }}
+            >
               Quy hoạch & Đầu tư
             </h2>
-            <p className="font-body text-base text-on-surface-variant">
-              Tổng quan chiến lược cho các dự án phát triển Giai đoạn III.
+            <p
+              className="text-sm"
+              style={{ color: "var(--color-on-surface-variant)" }}
+            >
+              Tổng quan chiến lược Giai đoạn III.
             </p>
           </div>
 
-          <div className="flex-1 p-8 pt-0 flex flex-col gap-8">
-            <section className="bg-surface-container-lowest p-6 rounded-[16px] border border-outline shadow-sm">
-              <h3 className="font-label text-sm font-bold text-on-surface uppercase tracking-wider mb-6">
-                Phân tích Hạ tầng
-              </h3>
-              <div className="grid grid-cols-2 gap-6 relative">
-                <div>
-                  <p className="font-label text-xs text-on-surface-variant mb-1">
-                    Hiện trạng
+          <div className="px-7 pb-7 flex flex-col gap-5">
+            {/* Stats */}
+            <div className="grid grid-cols-2 gap-3">
+              {stats.map((s, i) => (
+                <div
+                  key={i}
+                  className="p-4 rounded-2xl animate-fade-up"
+                  style={{
+                    animationDelay: `${i * 60}ms`,
+                    background:
+                      i === 1
+                        ? `${s.color}0D`
+                        : "var(--color-surface-container)",
+                    border:
+                      i === 1
+                        ? `1px solid ${s.color}2A`
+                        : "1px solid var(--color-outline)",
+                  }}
+                >
+                  <p
+                    className="text-[10px] font-semibold uppercase tracking-wider mb-1.5"
+                    style={{
+                      color:
+                        i === 1 ? s.color : "var(--color-on-surface-variant)",
+                    }}
+                  >
+                    {s.label}
                   </p>
-                  <p className="font-headline text-3xl font-bold text-on-surface mb-4">
-                    42
-                    <span className="font-body text-sm font-normal ml-1 text-on-surface-variant">
-                      ha
+                  <div className="flex items-end gap-1">
+                    <span
+                      className="font-black text-2xl leading-none"
+                      style={{ color: s.color }}
+                    >
+                      {s.value}
                     </span>
-                  </p>
-                  <div className="w-full bg-surface-container-highest h-2 rounded-full mb-2 overflow-hidden">
-                    <div className="bg-outline w-[40%] h-full rounded-full" />
+                    {s.unit && (
+                      <span
+                        className="text-xs mb-0.5"
+                        style={{ color: "var(--color-on-surface-variant)" }}
+                      >
+                        {s.unit}
+                      </span>
+                    )}
                   </div>
-                  <p className="font-body text-xs text-on-surface-variant">
-                    Diện tích khai thác
-                  </p>
-                </div>
-                <div>
-                  <p className="font-label text-xs text-primary mb-1 font-semibold">
-                    Quy hoạch mở rộng
-                  </p>
-                  <p className="font-headline text-3xl font-bold text-primary mb-4">
-                    85
-                    <span className="font-body text-sm font-normal ml-1 text-primary-fixed-dim">
-                      ha
-                    </span>
-                  </p>
-                  <div className="w-full bg-surface-container-highest h-2 rounded-full mb-2 overflow-hidden">
-                    <div className="bg-primary w-[85%] h-full rounded-full" />
+                  {s.trend && (
+                    <div className="flex items-center gap-1 mt-1.5">
+                      <TrendingUp
+                        className="w-3 h-3"
+                        style={{ color: s.color }}
+                      />
+                      <span
+                        className="text-[11px] font-semibold"
+                        style={{ color: s.color }}
+                      >
+                        {s.trend}
+                      </span>
+                    </div>
+                  )}
+                  <div
+                    className="mt-2 h-1 rounded-full overflow-hidden"
+                    style={{
+                      background: "var(--color-surface-container-highest)",
+                    }}
+                  >
+                    <div
+                      className="h-full rounded-full"
+                      style={{
+                        width:
+                          i === 0
+                            ? "40%"
+                            : i === 1
+                              ? "85%"
+                              : i === 2
+                                ? "62%"
+                                : "75%",
+                        background: s.color,
+                      }}
+                    />
                   </div>
-                  <p className="font-body text-xs text-on-surface-variant">
-                    Diện tích dự kiến
-                  </p>
                 </div>
-              </div>
-            </section>
+              ))}
+            </div>
 
-            <section>
-              <h3 className="font-label text-sm font-bold text-on-surface uppercase tracking-wider mb-4 px-2">
-                Khu vực Trọng điểm
-              </h3>
-              <div className="flex flex-col gap-4">
-                <div className="bg-surface-container-lowest p-5 rounded-[12px] border border-outline shadow-sm flex items-start gap-4 group hover:bg-surface-container-high cursor-pointer transition-colors">
-                  <div className="bg-primary-container p-3 rounded-lg text-primary shrink-0">
-                    <Train className="w-6 h-6" />
+            {/* Key Zones */}
+            <div>
+              <p
+                className="text-[10px] font-bold uppercase tracking-widest mb-3"
+                style={{ color: "var(--color-on-surface-variant)" }}
+              >
+                Khu vực trọng điểm
+              </p>
+              <div className="flex flex-col gap-2.5">
+                {[
+                  {
+                    icon: Train,
+                    iconBg: "var(--color-primary-container)",
+                    iconColor: "var(--color-primary)",
+                    title: "Nhà ga Phía Bắc",
+                    desc: "Tích hợp khu dân cư mật độ cao với giao thông công cộng.",
+                  },
+                  {
+                    icon: Droplets,
+                    iconBg: "var(--color-secondary-container)",
+                    iconColor: "var(--color-secondary)",
+                    title: "Đường đi bộ Ven sông",
+                    desc: "Đề xuất khu phố đi bộ giúp tăng cường tiếp cận di sản.",
+                  },
+                  {
+                    icon: Users,
+                    iconBg: "var(--color-tertiary-container)",
+                    iconColor: "var(--color-tertiary)",
+                    title: "Trung tâm Cộng đồng",
+                    desc: "Không gian giao lưu văn hoá và hỗ trợ nông dân địa phương.",
+                  },
+                ].map(({ icon: Icon, iconBg, iconColor, title, desc }) => (
+                  <div
+                    key={title}
+                    className="p-4 rounded-2xl flex items-start gap-3.5 cursor-pointer group card-hover"
+                    style={{
+                      background: "var(--color-surface-container)",
+                      border: "1px solid var(--color-outline)",
+                    }}
+                  >
+                    <div
+                      className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                      style={{ background: iconBg }}
+                    >
+                      <Icon className="w-5 h-5" style={{ color: iconColor }} />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h4
+                        className="font-semibold text-sm mb-0.5"
+                        style={{ color: "var(--color-on-surface)" }}
+                      >
+                        {title}
+                      </h4>
+                      <p
+                        className="text-xs leading-relaxed"
+                        style={{ color: "var(--color-on-surface-variant)" }}
+                      >
+                        {desc}
+                      </p>
+                    </div>
+                    <ChevronRight
+                      className="w-4 h-4 shrink-0 mt-0.5 transition-transform group-hover:translate-x-1"
+                      style={{ color: "var(--color-outline)" }}
+                    />
                   </div>
-                  <div className="flex-1">
-                    <h4 className="font-headline text-lg font-bold text-on-surface group-hover:text-primary transition-colors">
-                      Nhà ga Phía Bắc
-                    </h4>
-                    <p className="font-body text-sm text-on-surface-variant mt-1.5">
-                      Tích hợp khu dân cư mật độ cao với giao thông công cộng.
-                    </p>
-                  </div>
-                  <ChevronRight className="w-5 h-5 text-outline group-hover:text-primary self-center transition-colors" />
-                </div>
-
-                <div className="bg-surface-container-lowest p-5 rounded-[12px] border border-outline shadow-sm flex items-start gap-4 group hover:bg-surface-container-high cursor-pointer transition-colors">
-                  <div className="bg-tertiary-container text-tertiary p-3 rounded-lg shrink-0">
-                    <Droplets className="w-6 h-6" />
-                  </div>
-                  <div className="flex-1">
-                    <h4 className="font-headline text-lg font-bold text-on-surface group-hover:text-tertiary transition-colors">
-                      Đường đi bộ Ven sông
-                    </h4>
-                    <p className="font-body text-sm text-on-surface-variant">
-                      Đề xuất khu phố đi bộ giúp tăng cường tiếp cận di sản.
-                    </p>
-                  </div>
-                  <ChevronRight className="w-5 h-5 text-outline group-hover:text-tertiary self-center transition-colors" />
-                </div>
+                ))}
               </div>
-            </section>
+            </div>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

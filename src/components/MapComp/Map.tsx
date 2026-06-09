@@ -9,13 +9,11 @@ export default function MapComp({
   ref: RefObject<vietmapgl.Map | null>;
   onReady?: (map: vietmapgl.Map) => void;
 }) {
-  // const mapRef = useRef<vietmapgl.Map>(null);
-
   useEffect(() => {
     const map = new vietmapgl.Map({
       container: "map",
-      style: `https://maps.vietmap.vn/maps/styles/tm/style.json?apikey=${import.meta.env.VITE_VIETMAP_API_KEY}`, // Thay YOUR_API_KEY bằng API key của bạn
-      center: [106.599296, 11.012365], 
+      style: `https://maps.vietmap.vn/maps/styles/lm/style.json?apikey=${import.meta.env.VITE_VIETMAP_API_KEY}`, // Thay YOUR_API_KEY bằng API key của bạn
+      center: [106.599296, 11.012365],
       zoom: 12,
     });
     map.addControl(new vietmapgl.NavigationControl(), "bottom-right");

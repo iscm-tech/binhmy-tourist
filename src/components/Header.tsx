@@ -1,36 +1,69 @@
-import { User, Settings } from 'lucide-react';
+import { Bell, Search } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+
+const navItems = [
+  { to: '/planner',  label: 'Lịch trình' },
+  { to: '/dashboard', label: 'Quy hoạch' },
+  { to: '/heritage', label: 'Di sản' },
+];
 
 export default function Header() {
   const location = useLocation();
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <header className="docked full-width top-0 z-50 bg-surface-container-lowest backdrop-blur-md shadow-sm sticky border-b border-outline">
-      <div className="flex justify-between items-center w-full px-8 py-4">
-        <div className="font-headline text-2xl font-black text-primary tracking-tight">
-          BinhMy TourMap
+    <header className="sticky top-0 z-30 w-full" style={{
+      background: 'rgba(242, 248, 241, 0.85)',
+      backdropFilter: 'blur(20px) saturate(180%)',
+      WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+      borderBottom: '1px solid rgba(192, 216, 187, 0.6)',
+    }}>
+      <div className="flex items-center justify-between px-8 h-16">
+        {/* Search bar */}
+        <div className="flex items-center gap-2.5 px-4 py-2 rounded-xl transition-all"
+             style={{ background: 'rgba(232, 243, 230, 0.8)', border: '1px solid rgba(192, 216, 187, 0.7)' }}>
+          <Search className="w-4 h-4" style={{ color: 'var(--color-on-surface-variant)' }} />
+          <input
+            type="text"
+            placeholder="Tìm địa điểm, hoạt động..."
+            className="bg-transparent outline-none text-sm w-48"
+            style={{ color: 'var(--color-on-surface)', fontFamily: 'var(--font-body)' }}
+          />
         </div>
-        <nav className="hidden md:flex gap-8">
-          <Link to="/" className={`font-headline text-lg font-bold transition-colors ${isActive('/') ? 'text-primary border-b-2 border-primary pb-1' : 'text-on-surface-variant hover:text-primary'}`}>
-            Khám phá
-          </Link>
-          <Link to="/planner" className={`font-headline text-lg font-bold transition-colors ${isActive('/planner') ? 'text-primary border-b-2 border-primary pb-1' : 'text-on-surface-variant hover:text-primary'}`}>
-            Lịch trình
-          </Link>
-          <Link to="/dashboard" className={`font-headline text-lg font-bold transition-colors ${isActive('/dashboard') ? 'text-primary border-b-2 border-primary pb-1' : 'text-on-surface-variant hover:text-primary'}`}>
-            Quy hoạch
-          </Link>
-          <Link to="/heritage" className={`font-headline text-lg font-bold transition-colors ${isActive('/heritage') ? 'text-primary border-b-2 border-primary pb-1' : 'text-on-surface-variant hover:text-primary'}`}>
-            Di sản
-          </Link>
+
+        {/* Nav */}
+        <nav className="hidden md:flex items-center gap-1">
+          {navItems.map(({ to, label }) => (
+            <Link
+              key={to}
+              to={to}
+              className="px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 relative"
+              style={{
+                color: isActive(to) ? 'var(--color-primary)' : 'var(--color-on-surface-variant)',
+                background: isActive(to) ? 'var(--color-primary-container)' : 'transparent',
+              }}
+            >
+              {label}
+              {isActive(to) && (
+                <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full"
+                      style={{ background: 'var(--color-primary)' }} />
+              )}
+            </Link>
+          ))}
         </nav>
-        <div className="flex gap-4 items-center">
-          <button className="text-on-surface-variant hover:text-primary transition-colors">
-            <User className="w-6 h-6" />
+
+        {/* Right side */}
+        <div className="flex items-center gap-2">
+          <button className="relative w-9 h-9 flex items-center justify-center rounded-xl transition-colors"
+                  style={{ color: 'var(--color-on-surface-variant)' }}>
+            <Bell className="w-5 h-5" />
+            <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full"
+                  style={{ background: 'var(--color-tertiary)' }} />
           </button>
-          <button className="text-on-surface-variant hover:text-primary transition-colors">
-            <Settings className="w-6 h-6" />
+          <button className="w-9 h-9 rounded-xl overflow-hidden border-2 transition-all"
+                  style={{ borderColor: 'var(--color-primary)' }}>
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=80"
+                 alt="Avatar" className="w-full h-full object-cover" />
           </button>
         </div>
       </div>
