@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 
 import * as turf from "@turf/turf";
-import vietmapgl from "@vietmap/vietmap-gl-js/dist/vietmap-gl";
+import mapboxgl from "mapbox-gl";
 import createMarkerElement from "../utils/createMarkerElement";
 import MapComp from "../components/MapComp/Map";
 
@@ -46,265 +46,265 @@ const tours: {
     desc: string;
   }[];
 }[] = [
-  {
-    id: 1,
-    name: "Tour Miệt Vườn Xuân",
-    tagline: "Hành trình xanh · Thư giãn",
-    description:
-      "Khám phá văn hóa miệt vườn đặc sắc, thưởng thức trái cây tại vườn và tận hưởng không gian thanh bình.",
-    icon: Leaf,
-    color: "#4A7C44",
-    colorBg: "rgba(74,124,68,0.15)",
-    duration: "4 Giờ",
-    difficulty: "Dễ · Phù hợp gia đình",
-    groupSize: "2–15 người",
-    rating: 4.8,
-    reviews: 124,
-    highlights: [
-      "Hái trái cây tươi tại vườn",
-      "Chèo xuồng qua kênh rạch",
-      "Ăn trưa tại nhà vườn",
-    ],
-    points: [
-      {
-        name: "Điểm bắt đầu",
-        time: "10:00",
-        lnglat: [106.595029, 11.011642],
-        desc: "",
-      },
-      {
-        name: "Điểm check-in, sân khấu sự kiện",
-        time: "10:00",
-        lnglat: [106.596131, 11.012911],
-        desc: "",
-      },
-      {
-        name: "Điểm check-in",
-        time: "10:00",
-        lnglat: [106.597857, 11.014585],
-        desc: "",
-      },
-      {
-        name: "Điểm check-in",
-        time: "10:00",
-        lnglat: [106.599271, 11.013446],
-        desc: "",
-      },
-      {
-        name: "Vườn trái cây chủ lực",
-        time: "11:30",
-        lnglat: [106.597372, 11.011973],
-        desc: "Tham quan & tự tay hái trái cây chín mọng tại vườn.",
-      },
-      {
-        name: "Khu nghỉ dưỡng sinh thái",
-        time: "11:30",
-        lnglat: [106.598787, 11.010337],
-        desc: "Thưởng thức bữa trưa với các món ăn miệt vườn đặc trưng.",
-      },
-      {
-        name: "Điểm check-in",
-        time: "11:30",
-        lnglat: [106.599622, 11.010699],
-        desc: "Thưởng thức bữa trưa với các món ăn miệt vườn đặc trưng.",
-      },
-      {
-        name: "Điểm check-in",
-        time: "11:30",
-        lnglat: [106.600986, 11.01287],
-        desc: "Thưởng thức bữa trưa với các món ăn miệt vườn đặc trưng.",
-      },
-    ],
-  },
-  {
-    id: 2,
-    name: "Tour Dấu ấn Di sản",
-    tagline: "Lịch sử · Văn hoá · Kiến trúc",
-    description:
-      "Ngược dòng thời gian tìm hiểu về các công trình kiến trúc cổ và lịch sử hình thành vùng đất Bình Mỹ.",
-    icon: Bike,
-    color: "#8B5A2B",
-    colorBg: "rgba(139,90,43,0.15)",
-    duration: "3 Giờ",
-    difficulty: "Dễ · Mọi độ tuổi",
-    groupSize: "2–20 người",
-    rating: 4.7,
-    reviews: 89,
-    highlights: [
-      "Tham quan Đình Bình Mỹ",
-      "Trải nghiệm tráng bánh thủ công",
-      "Thuyền chiều hoàng hôn",
-    ],
-    points: [
-      {
-        name: "Bến thuyền - Điểm ngắm sông",
-        time: "14:00",
-        lnglat: [106.604468, 11.011863],
-        desc: "",
-      },
-      {
-        name: "Điểm check-in",
-        time: "11:30",
-        lnglat: [106.602507, 11.011766],
-        desc: "Thưởng thức bữa trưa với các món ăn miệt vườn đặc trưng.",
-      },
-      {
-        name: "Điểm check-in",
-        time: "11:30",
-        lnglat: [106.601858, 11.010333],
-        desc: "Thưởng thức bữa trưa với các món ăn miệt vườn đặc trưng.",
-      },
-      {
-        name: "Quảng trường - Chợ nông sản",
-        time: "15:30",
-        lnglat: [106.602981, 11.008475],
-        desc: "",
-      },
-      {
-        name: "Làng nghề",
-        time: "16:30",
-        lnglat: [106.599734, 11.008609],
-        desc: "Trải nghiệm thủ công",
-      },
-      {
-        name: "Điểm check-in",
-        time: "11:30",
-        lnglat: [106.598714, 11.00768],
-        desc: "Thưởng thức bữa trưa với các món ăn miệt vườn đặc trưng.",
-      },
-      {
-        name: "Cổng đón - Bãi xe",
-        time: "16:30",
-        lnglat: [106.60135, 11.006263],
-        desc: "",
-      },
-    ],
-  },
-  {
-    id: 3,
-    name: "Tour Nhiếp ảnh Sinh thái",
-    tagline: "Thiên nhiên · Sáng tạo · Chill",
-    description:
-      "Hành trình dành riêng cho người yêu thiên nhiên và nhiếp ảnh với những góc check-in tuyệt đẹp ven sông.",
-    icon: Camera,
-    color: "#6A9EAA",
-    colorBg: "rgba(106,158,170,0.15)",
-    duration: "5 Giờ",
-    difficulty: "Trung bình · Cần đi bộ",
-    groupSize: "2–10 người",
-    rating: 4.9,
-    reviews: 67,
-    highlights: ["Bình minh sông nước", "Đầm sen rực rỡ", "Cầu tre lắt lẻo"],
-    points: [
-      {
-        name: "Điểm check-in",
-        time: "06:00",
-        lnglat: [106.593993, 11.011188],
-        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
-      },
-      {
-        name: "Điểm check-in",
-        time: "06:00",
-        lnglat: [106.596329, 11.012354],
-        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
-      },
-      {
-        name: "Điểm check-in",
-        time: "06:00",
-        lnglat: [106.598513, 11.011168],
-        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
-      },
-      {
-        name: "Điểm check-in",
-        time: "06:00",
-        lnglat: [106.601057, 11.012841],
-        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
-      },
-      {
-        name: "Điểm check-in",
-        time: "06:00",
-        lnglat: [106.600164, 11.011132],
-        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
-      },
-      {
-        name: "Điểm check-in",
-        time: "06:00",
-        lnglat: [106.600498, 11.010105],
-        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
-      },
-      {
-        name: "Điểm check-in",
-        time: "06:00",
-        lnglat: [106.599027, 11.007431],
-        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
-      },
-    ],
-  },
-  {
-    id: 4,
-    name: "Tour Ẩm thực Sông nước",
-    tagline: "Đặc sản · Chế biến · Trải nghiệm",
-    description:
-      "Theo chân người dân địa phương ra chợ, vào bếp và lên bàn ăn — hành trình khám phá ẩm thực đồng quê từ gốc rễ.",
-    icon: Users,
-    color: "#A0659A",
-    colorBg: "rgba(160,101,154,0.15)",
-    duration: "4 Giờ",
-    difficulty: "Dễ · Mọi lứa tuổi",
-    groupSize: "2–12 người",
-    rating: 4.9,
-    reviews: 43,
-    highlights: [
-      "Đi chợ sáng với đầu bếp",
-      "Nấu ăn cùng gia đình địa phương",
-      "Bữa cơm miệt vườn",
-    ],
-    points: [
-      {
-        name: "Điểm check-in",
-        time: "06:00",
-        lnglat: [106.593993, 11.011188],
-        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
-      },
-      {
-        name: "Điểm check-in",
-        time: "06:00",
-        lnglat: [106.596329, 11.012354],
-        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
-      },
-      {
-        name: "Điểm check-in",
-        time: "06:00",
-        lnglat: [106.598513, 11.011168],
-        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
-      },
-      {
-        name: "Điểm check-in",
-        time: "06:00",
-        lnglat: [106.601057, 11.012841],
-        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
-      },
-      {
-        name: "Điểm check-in",
-        time: "06:00",
-        lnglat: [106.600164, 11.011132],
-        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
-      },
-      {
-        name: "Điểm check-in",
-        time: "06:00",
-        lnglat: [106.600498, 11.010105],
-        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
-      },
-      {
-        name: "Điểm check-in",
-        time: "06:00",
-        lnglat: [106.599027, 11.007431],
-        desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
-      },
-    ],
-  },
-];
+    {
+      id: 1,
+      name: "Tour Miệt Vườn Xuân",
+      tagline: "Hành trình xanh · Thư giãn",
+      description:
+        "Khám phá văn hóa miệt vườn đặc sắc, thưởng thức trái cây tại vườn và tận hưởng không gian thanh bình.",
+      icon: Leaf,
+      color: "#4A7C44",
+      colorBg: "rgba(74,124,68,0.15)",
+      duration: "4 Giờ",
+      difficulty: "Dễ · Phù hợp gia đình",
+      groupSize: "2–15 người",
+      rating: 4.8,
+      reviews: 124,
+      highlights: [
+        "Hái trái cây tươi tại vườn",
+        "Chèo xuồng qua kênh rạch",
+        "Ăn trưa tại nhà vườn",
+      ],
+      points: [
+        {
+          name: "Điểm bắt đầu",
+          time: "10:00",
+          lnglat: [106.595029, 11.011642],
+          desc: "",
+        },
+        {
+          name: "Điểm check-in, sân khấu sự kiện",
+          time: "10:00",
+          lnglat: [106.596131, 11.012911],
+          desc: "",
+        },
+        {
+          name: "Điểm check-in",
+          time: "10:00",
+          lnglat: [106.597857, 11.014585],
+          desc: "",
+        },
+        {
+          name: "Điểm check-in",
+          time: "10:00",
+          lnglat: [106.599271, 11.013446],
+          desc: "",
+        },
+        {
+          name: "Vườn trái cây chủ lực",
+          time: "11:30",
+          lnglat: [106.597372, 11.011973],
+          desc: "Tham quan & tự tay hái trái cây chín mọng tại vườn.",
+        },
+        {
+          name: "Khu nghỉ dưỡng sinh thái",
+          time: "11:30",
+          lnglat: [106.598787, 11.010337],
+          desc: "Thưởng thức bữa trưa với các món ăn miệt vườn đặc trưng.",
+        },
+        {
+          name: "Điểm check-in",
+          time: "11:30",
+          lnglat: [106.599622, 11.010699],
+          desc: "Thưởng thức bữa trưa với các món ăn miệt vườn đặc trưng.",
+        },
+        {
+          name: "Điểm check-in",
+          time: "11:30",
+          lnglat: [106.600986, 11.01287],
+          desc: "Thưởng thức bữa trưa với các món ăn miệt vườn đặc trưng.",
+        },
+      ],
+    },
+    {
+      id: 2,
+      name: "Tour Dấu ấn Di sản",
+      tagline: "Lịch sử · Văn hoá · Kiến trúc",
+      description:
+        "Ngược dòng thời gian tìm hiểu về các công trình kiến trúc cổ và lịch sử hình thành vùng đất Bình Mỹ.",
+      icon: Bike,
+      color: "#8B5A2B",
+      colorBg: "rgba(139,90,43,0.15)",
+      duration: "3 Giờ",
+      difficulty: "Dễ · Mọi độ tuổi",
+      groupSize: "2–20 người",
+      rating: 4.7,
+      reviews: 89,
+      highlights: [
+        "Tham quan Đình Bình Mỹ",
+        "Trải nghiệm tráng bánh thủ công",
+        "Thuyền chiều hoàng hôn",
+      ],
+      points: [
+        {
+          name: "Bến thuyền - Điểm ngắm sông",
+          time: "14:00",
+          lnglat: [106.604468, 11.011863],
+          desc: "",
+        },
+        {
+          name: "Điểm check-in",
+          time: "11:30",
+          lnglat: [106.602507, 11.011766],
+          desc: "Thưởng thức bữa trưa với các món ăn miệt vườn đặc trưng.",
+        },
+        {
+          name: "Điểm check-in",
+          time: "11:30",
+          lnglat: [106.601858, 11.010333],
+          desc: "Thưởng thức bữa trưa với các món ăn miệt vườn đặc trưng.",
+        },
+        {
+          name: "Quảng trường - Chợ nông sản",
+          time: "15:30",
+          lnglat: [106.602981, 11.008475],
+          desc: "",
+        },
+        {
+          name: "Làng nghề",
+          time: "16:30",
+          lnglat: [106.599734, 11.008609],
+          desc: "Trải nghiệm thủ công",
+        },
+        {
+          name: "Điểm check-in",
+          time: "11:30",
+          lnglat: [106.598714, 11.00768],
+          desc: "Thưởng thức bữa trưa với các món ăn miệt vườn đặc trưng.",
+        },
+        {
+          name: "Cổng đón - Bãi xe",
+          time: "16:30",
+          lnglat: [106.60135, 11.006263],
+          desc: "",
+        },
+      ],
+    },
+    {
+      id: 3,
+      name: "Tour Nhiếp ảnh Sinh thái",
+      tagline: "Thiên nhiên · Sáng tạo · Chill",
+      description:
+        "Hành trình dành riêng cho người yêu thiên nhiên và nhiếp ảnh với những góc check-in tuyệt đẹp ven sông.",
+      icon: Camera,
+      color: "#6A9EAA",
+      colorBg: "rgba(106,158,170,0.15)",
+      duration: "5 Giờ",
+      difficulty: "Trung bình · Cần đi bộ",
+      groupSize: "2–10 người",
+      rating: 4.9,
+      reviews: 67,
+      highlights: ["Bình minh sông nước", "Đầm sen rực rỡ", "Cầu tre lắt lẻo"],
+      points: [
+        {
+          name: "Điểm check-in",
+          time: "06:00",
+          lnglat: [106.593993, 11.011188],
+          desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+        },
+        {
+          name: "Điểm check-in",
+          time: "06:00",
+          lnglat: [106.596329, 11.012354],
+          desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+        },
+        {
+          name: "Điểm check-in",
+          time: "06:00",
+          lnglat: [106.598513, 11.011168],
+          desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+        },
+        {
+          name: "Điểm check-in",
+          time: "06:00",
+          lnglat: [106.601057, 11.012841],
+          desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+        },
+        {
+          name: "Điểm check-in",
+          time: "06:00",
+          lnglat: [106.600164, 11.011132],
+          desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+        },
+        {
+          name: "Điểm check-in",
+          time: "06:00",
+          lnglat: [106.600498, 11.010105],
+          desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+        },
+        {
+          name: "Điểm check-in",
+          time: "06:00",
+          lnglat: [106.599027, 11.007431],
+          desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+        },
+      ],
+    },
+    {
+      id: 4,
+      name: "Tour Ẩm thực Sông nước",
+      tagline: "Đặc sản · Chế biến · Trải nghiệm",
+      description:
+        "Theo chân người dân địa phương ra chợ, vào bếp và lên bàn ăn — hành trình khám phá ẩm thực đồng quê từ gốc rễ.",
+      icon: Users,
+      color: "#A0659A",
+      colorBg: "rgba(160,101,154,0.15)",
+      duration: "4 Giờ",
+      difficulty: "Dễ · Mọi lứa tuổi",
+      groupSize: "2–12 người",
+      rating: 4.9,
+      reviews: 43,
+      highlights: [
+        "Đi chợ sáng với đầu bếp",
+        "Nấu ăn cùng gia đình địa phương",
+        "Bữa cơm miệt vườn",
+      ],
+      points: [
+        {
+          name: "Điểm check-in",
+          time: "06:00",
+          lnglat: [106.593993, 11.011188],
+          desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+        },
+        {
+          name: "Điểm check-in",
+          time: "06:00",
+          lnglat: [106.596329, 11.012354],
+          desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+        },
+        {
+          name: "Điểm check-in",
+          time: "06:00",
+          lnglat: [106.598513, 11.011168],
+          desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+        },
+        {
+          name: "Điểm check-in",
+          time: "06:00",
+          lnglat: [106.601057, 11.012841],
+          desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+        },
+        {
+          name: "Điểm check-in",
+          time: "06:00",
+          lnglat: [106.600164, 11.011132],
+          desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+        },
+        {
+          name: "Điểm check-in",
+          time: "06:00",
+          lnglat: [106.600498, 11.010105],
+          desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+        },
+        {
+          name: "Điểm check-in",
+          time: "06:00",
+          lnglat: [106.599027, 11.007431],
+          desc: "Đón nhận ánh bình minh và chụp ảnh sương mai xuyên lá.",
+        },
+      ],
+    },
+  ];
 
 const WEATHER = {
   temp: "31°C",
@@ -315,8 +315,8 @@ const WEATHER = {
 };
 
 export default function MapBase() {
-  const mapRef = useRef<vietmapgl.Map>(null);
-  const currentCheckinPoints = useRef<vietmapgl.Marker[]>([]);
+  const mapRef = useRef<mapboxgl.Map>(null);
+  const currentCheckinPoints = useRef<mapboxgl.Marker[]>([]);
 
   const [selectedTour, setSelectedTour] = useState(tours[0]);
   const [hoveredPin, setHoveredPin] = useState<number | null>(null);
@@ -324,13 +324,13 @@ export default function MapBase() {
   const [isMapReady, setIsMapReady] = useState(false);
 
   const renderCheckinPoints = useCallback(
-    (map: vietmapgl.Map) => {
-      // Clean up previous markers
+    (map: mapboxgl.Map) => {
+
       currentCheckinPoints.current.forEach((marker) => marker.remove());
 
       selectedTour.points.forEach((point, idx) => {
-        // Generate Checkpoints
-        let marker = new vietmapgl.Marker({
+
+        let marker = new mapboxgl.Marker({
           element: createMarkerElement(
             `
               <div style="background-color: ${selectedTour.color}; opacity: 0.18; animation: pulse-ring 2s cubic-bezier(0.215,0.61,0.355,1) infinite" class="absolute -inset-3 rounded-full scale-[1.4] transition-all duration-300"></div>
@@ -373,8 +373,8 @@ export default function MapBase() {
   );
 
   const renderTourLine = useCallback(
-    (map: vietmapgl.Map) => {
-      // Clean up previous data & components
+    (map: mapboxgl.Map) => {
+
       if (map.getSource("route")) {
         map.removeLayer("line-animation");
         map.removeSource("route");
@@ -388,7 +388,7 @@ export default function MapBase() {
 
       fitBounds(map, [bboxx[0], bboxx[1]], [bboxx[2], bboxx[3]]);
 
-      const geojson: vietmapgl.GeoJSONSourceSpecification = {
+      const geojson: any = {
         type: "FeatureCollection",
         features: [
           {
@@ -423,10 +423,9 @@ export default function MapBase() {
       });
 
       const duration = 3000;
-      let animation; // to store and cancel the animation
+      let animation;
       let startTime = 0;
 
-      // animated in a circle as a sine wave along the map.
       function animateLine(timestamp: number) {
         if (!startTime) startTime = timestamp;
         const elapsed = timestamp - startTime;
@@ -458,7 +457,7 @@ export default function MapBase() {
         geojson.features[0].geometry.coordinates = coordinates;
 
         // then update the map
-        const source = map.getSource("route") as vietmapgl.GeoJSONSource;
+        const source = map.getSource("route") as mapboxgl.GeoJSONSource;
         if (source !== undefined) {
           source.setData(geojson);
         }
@@ -475,13 +474,13 @@ export default function MapBase() {
   );
 
   const fitBounds = (
-    map: vietmapgl.Map,
-    sw: [number, number] | vietmapgl.LngLatLike,
-    ne: [number, number] | vietmapgl.LngLatLike,
+    map: mapboxgl.Map,
+    sw: [number, number] | mapboxgl.LngLatLike,
+    ne: [number, number] | mapboxgl.LngLatLike,
   ) => {
     const isMobile = window.innerWidth < 800;
 
-    const bound = new vietmapgl.LngLatBounds(sw, ne);
+    const bound = new mapboxgl.LngLatBounds(sw, ne);
 
     map.fitBounds(bound, {
       padding: isMobile
@@ -494,8 +493,8 @@ export default function MapBase() {
     mapRef.current &&
       fitBounds(
         mapRef.current,
-        new vietmapgl.LngLat(106.591432, 11.012972),
-        new vietmapgl.LngLat(106.605236, 11.011751),
+        new mapboxgl.LngLat(106.591432, 11.012972),
+        new mapboxgl.LngLat(106.605236, 11.011751),
       );
   }, []);
 
