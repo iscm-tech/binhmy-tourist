@@ -1,22 +1,23 @@
 import { RefObject, useEffect, useRef } from "react";
-import vietmapgl from "@vietmap/vietmap-gl-js/dist/vietmap-gl";
-import "@vietmap/vietmap-gl-js/dist/vietmap-gl.css";
+import mapboxgl from "mapbox-gl";
+import "mapbox-gl/dist/mapbox-gl.css";
 
 export default function MapComp({
   ref,
   onReady,
 }: {
-  ref: RefObject<vietmapgl.Map | null>;
-  onReady?: (map: vietmapgl.Map) => void;
+  ref: RefObject<mapboxgl.Map | null>;
+  onReady?: (map: mapboxgl.Map) => void;
 }) {
   useEffect(() => {
-    const map = new vietmapgl.Map({
+    mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN;
+    const map = new mapboxgl.Map({
       container: "map",
-      style: `https://maps.vietmap.vn/maps/styles/lm/style.json?apikey=${import.meta.env.VITE_VIETMAP_API_KEY}`, // Thay YOUR_API_KEY bằng API key của bạn
+      style: "mapbox://styles/mapbox/standard",
       center: [106.599296, 11.012365],
       zoom: 12,
     });
-    map.addControl(new vietmapgl.NavigationControl(), "bottom-right");
+    map.addControl(new mapboxgl.NavigationControl(), "bottom-right");
 
     map.on("load", (e) => {
       onReady?.(e.target);
@@ -24,7 +25,6 @@ export default function MapComp({
 
     ref.current = map;
 
-    // Clean up
     return () => map.remove();
   }, []);
 
